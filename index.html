@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Explorer - Interactive Task Manager</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" data-theme="light">
+      <div class="nav-container">
+        <h1 class="nav-title">
+          <img
+            src="public/favicon.svg"
+            alt="Task Manager logo"
+            class="nav-logo"
+          />
+          <span>Task Manager</span>
+        </h1>
+        <div class="theme-toggle">
+          <button id="themeBtn" class="theme-btn" aria-label="Toggle theme">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Task Creation Form -->
+      <section class="form-section" id="formSection">
+        <h2>Create New Task</h2>
+        <form id="taskForm" class="task-form">
+          <div class="form-group">
+            <label for="taskTitle"
+              >Task Title <span class="required">*</span></label
+            >
+            <input
+              type="text"
+              id="taskTitle"
+              class="form-input"
+              placeholder="Enter task title..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="taskCategory"
+              >Category <span class="required">*</span></label
+            >
+            <select id="taskCategory" class="form-input" required>
+              <option value="">-- Select Category --</option>
+              <option value="bug">🐛 Bug</option>
+              <option value="feature">✨ Feature</option>
+              <option value="story">📖 Story</option>
+              <option value="task">📋 Task</option>
+              <option value="improvement">🚀 Improvement</option>
+              <option value="epic">🎯 Epic</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <div class="stat-card">
+          <h3>Total Tasks</h3>
+          <p id="totalTasks" class="stat-number">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Completed Tasks</h3>
+          <p id="completedTasks" class="stat-number">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Pending Tasks</h3>
+          <p id="pendingTasks" class="stat-number">0</p>
+        </div>
+      </section>
+
+      <!-- Filter Section -->
+      <section class="filter-section">
+        <h3>Filter Tasks</h3>
+
+        <!-- Category Filters -->
+        <div class="filter-group">
+          <h4>By Category</h4>
+          <div class="filter-buttons">
+            <button
+              class="filter-btn active"
+              data-filter="all"
+              data-filter-type="category"
+            >
+              All Categories
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="bug"
+              data-filter-type="category"
+            >
+              🐛 Bug
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="feature"
+              data-filter-type="category"
+            >
+              ✨ Feature
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="story"
+              data-filter-type="category"
+            >
+              📖 Story
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="task"
+              data-filter-type="category"
+            >
+              📋 Task
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="improvement"
+              data-filter-type="category"
+            >
+              🚀 Improvement
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="epic"
+              data-filter-type="category"
+            >
+              🎯 Epic
+            </button>
+          </div>
+        </div>
+
+        <!-- Status Filters -->
+        <div class="filter-group">
+          <h4>By Status</h4>
+          <div class="filter-buttons">
+            <button class="status-filter-btn active" data-status-filter="all">
+              All Status
+            </button>
+            <button class="status-filter-btn" data-status-filter="pending">
+              ⏳ Pending
+            </button>
+            <button class="status-filter-btn" data-status-filter="completed">
+              ✅ Completed
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Clear -->
+        <div class="filter-controls">
+          <input
+            type="text"
+            id="searchInput"
+            class="form-input"
+            placeholder="Search tasks..."
+          />
+          <button id="clearAllBtn" class="btn btn-danger">
+            Clear All Tasks
+          </button>
+        </div>
+      </section>
+
+      <!-- Tasks Container -->
+      <section class="tasks-section">
+        <h2>Tasks</h2>
+        <div id="tasksContainer" class="tasks-container">
+          <p class="empty-state">No tasks yet. Create one to get started! 🚀</p>
+        </div>
+      </section>
+
+      <!-- Attributes vs Properties Demo (Moved here) -->
+      <section
+        class="demo-section attributes-demo-section"
+        id="attributesDemoSection"
+      >
+        <h2>📖 Attributes vs Properties Demonstration</h2>
+        <p class="section-description">
+          Understand the critical difference between HTML Attributes and DOM
+          Properties.
+        </p>
+
+        <div class="demo-content">
+          <div class="demo-input-group">
+            <label for="demoInput">Type something in this input:</label>
+            <input
+              type="text"
+              id="demoInput"
+              class="form-input"
+              value="Initial Value"
+              placeholder="Type something..."
+            />
+          </div>
+
+          <div class="demo-buttons">
+            <button id="attributeBtn" class="btn btn-secondary">
+              Check getAttribute('value')
+            </button>
+            <button id="propertyBtn" class="btn btn-secondary">
+              Check .value Property
+            </button>
+          </div>
+
+          <div id="demoOutput" class="demo-output">
+            <p><strong>💡 Attributes vs Properties Explanation:</strong></p>
+            <div class="explanation-grid">
+              <div class="explanation-card">
+                <h4>🏷️ Attributes</h4>
+                <ul>
+                  <li>Defined in HTML markup</li>
+                  <li>Accessed via <code>getAttribute()</code></li>
+                  <li>Always return strings</li>
+                  <li>Static - don't reflect changes</li>
+                </ul>
+              </div>
+              <div class="explanation-card">
+                <h4>🔧 Properties</h4>
+                <ul>
+                  <li>JavaScript object properties</li>
+                  <li>Accessed via dot notation <code>.value</code></li>
+                  <li>Return actual values (any type)</li>
+                  <li>Dynamic - reflect current state</li>
+                </ul>
+              </div>
+            </div>
+            <div id="outputResult" class="output-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Event Propagation Demo Section -->
+      <section class="event-demo-section" id="eventDemoSection">
+        <h2>📡 Event Propagation Demonstration</h2>
+        <p class="section-description">
+          Click on the child button to see event bubbling and capturing in the
+          console.
+        </p>
+
+        <div class="propagation-demo">
+          <h3>Event Bubbling Demo (Default Behavior)</h3>
+          <div
+            class="grandparent"
+            id="grandparentBubble"
+            data-level="grandparent"
+          >
+            <p>Grandparent</p>
+            <div class="parent" id="parentBubble" data-level="parent">
+              <p>Parent</p>
+              <button
+                class="child-btn"
+                id="childButtonBubble"
+                data-level="child"
+              >
+                Click Me (Bubbling)
+              </button>
+            </div>
+          </div>
+          <div class="output-box" id="bubbleOutput"></div>
+        </div>
+
+        <div class="propagation-demo">
+          <h3>Event Capturing Demo (useCapture: true)</h3>
+          <div
+            class="grandparent"
+            id="grandparentCapture"
+            data-level="grandparent"
+          >
+            <p>Grandparent</p>
+            <div class="parent" id="parentCapture" data-level="parent">
+              <p>Parent</p>
+              <button
+                class="child-btn"
+                id="childButtonCapture"
+                data-level="child"
+              >
+                Click Me (Capturing)
+              </button>
+            </div>
+          </div>
+          <div class="output-box" id="captureOutput"></div>
+        </div>
+
+        <div class="explanation-box">
+          <h4>📚 Explanation</h4>
+          <p>
+            <strong>Event Bubbling:</strong> Events start from the innermost
+            element and bubble up to the outer elements. Order: Child → Parent →
+            Grandparent
+          </p>
+          <p>
+            <strong>Event Capturing:</strong> Events are captured from the
+            outermost element down to the target. Order: Grandparent → Parent →
+            Child
+          </p>
+        </div>
+      </section>
+
+      <!-- Browser Rendering Pipeline -->
+      <section class="rendering-pipeline-section" id="renderingPipelineSection">
+        <h2>🔄 Browser Rendering Pipeline</h2>
+        <p class="section-description">
+          Visual representation of how a browser converts HTML and CSS into a
+          Render Tree
+        </p>
+
+        <div class="pipeline-container">
+          <div class="pipeline-step">
+            <div class="pipeline-icon">📄</div>
+            <h4>HTML File</h4>
+            <p>Raw HTML markup</p>
+          </div>
+
+          <div class="pipeline-arrow">→</div>
+
+          <div class="pipeline-step">
+            <div class="pipeline-icon">🔍</div>
+            <h4>Parsing</h4>
+            <p>Read HTML file</p>
+          </div>
+
+          <div class="pipeline-arrow">→</div>
+
+          <div class="pipeline-step">
+            <div class="pipeline-icon">🔤</div>
+            <h4>Tokenization</h4>
+            <p>Break into tokens</p>
+          </div>
+
+          <div class="pipeline-arrow">→</div>
+
+          <div class="pipeline-step">
+            <div class="pipeline-icon">🌳</div>
+            <h4>DOM Tree</h4>
+            <p>Hierarchical structure</p>
+          </div>
+
+          <div class="pipeline-arrow">→</div>
+
+          <div class="pipeline-step">
+            <div class="pipeline-icon">🎨</div>
+            <h4>CSSOM Tree</h4>
+            <p>Style information</p>
+          </div>
+
+          <div class="pipeline-arrow">→</div>
+
+          <div class="pipeline-step">
+            <div class="pipeline-icon">🖼️</div>
+            <h4>Render Tree</h4>
+            <p>Visual elements only</p>
+          </div>
+
+          <div class="pipeline-arrow">→</div>
+
+          <div class="pipeline-step">
+            <div class="pipeline-icon">⚙️</div>
+            <h4>Layout</h4>
+            <p>Calculate positions</p>
+          </div>
+
+          <div class="pipeline-arrow">→</div>
+
+          <div class="pipeline-step">
+            <div class="pipeline-icon">🖌️</div>
+            <h4>Paint</h4>
+            <p>Render to pixels</p>
+          </div>
+        </div>
+
+        <!-- Detailed Explanation Cards -->
+        <div class="pipeline-details">
+          <div class="detail-card">
+            <h4>Parsing & Tokenization</h4>
+            <p>
+              The browser parses HTML character by character, creating tokens
+              (StartTag, EndTag, Text) that are assembled into a tree structure.
+            </p>
+          </div>
+          <div class="detail-card">
+            <h4>DOM Tree Construction</h4>
+            <p>
+              Tokens are converted into DOM nodes. Each node contains properties
+              that reflect the element's attributes and content.
+            </p>
+          </div>
+          <div class="detail-card">
+            <h4>CSSOM Tree Construction</h4>
+            <p>
+              CSS files are parsed similarly to create the CSS Object Model
+              tree, containing all style rules and their computed values.
+            </p>
+          </div>
+          <div class="detail-card">
+            <h4>Render Tree Creation</h4>
+            <p>
+              DOM and CSSOM are combined. Only visible elements are included
+              (elements with display: none are excluded).
+            </p>
+          </div>
+          <div class="detail-card">
+            <h4>Layout & Paint</h4>
+            <p>
+              Browser calculates positions and sizes (Layout), then renders
+              pixels to the screen (Paint). JavaScript DOM changes trigger
+              reflow/repaint.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="editModal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <h2>Edit Task</h2>
+        <form id="editForm" class="task-form">
+          <div class="form-group">
+            <label for="editTaskTitle">Task Title</label>
+            <input type="text" id="editTaskTitle" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="editTaskCategory">Category</label>
+            <select id="editTaskCategory" class="form-input" required>
+              <option value="bug">🐛 Bug</option>
+              <option value="feature">✨ Feature</option>
+              <option value="story">📖 Story</option>
+              <option value="task">📋 Task</option>
+              <option value="improvement">🚀 Improvement</option>
+              <option value="epic">🎯 Epic</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <div class="c-logo">C</div>
+        </div>
+        <div class="footer-text">
+          <p>
+            &copy; 2026 DOM Explorer Task Manager. Built by
+            <strong>Aakash Patil</strong>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/renderingPipeline.js"></script>
+    <script src="js/themeManager.js"></script>
+    <script src="js/taskManager.js"></script>
+    <script src="js/eventHandlers.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
